@@ -1,7 +1,7 @@
 /* WF-FS · Styles
    A "style" is a whole look: fonts, background texture, its own set of color choices, the logo,
    the picture shown when an item has no photo, the menu button, the menu petals and the opening
-   animation. Floral is the original. Armory is secret (unlocked by holding a finger
+   animation. Rose Garden is the main style. Armory is secret (unlocked by holding a finger
    on the opening animation). Loaded before anything draws, so the right look shows
    from the very first frame. */
 (function () {
@@ -105,11 +105,12 @@
   const ART = {
     tulips: svg('0 0 64 64', `<circle cx="32" cy="32" r="31" style="fill:var(--soft)"/>
       <g fill="#fff"><circle cx="12" cy="20" r="2.2"/><circle cx="52" cy="16" r="2"/><circle cx="50" cy="44" r="2.2"/><circle cx="14" cy="46" r="2"/><circle cx="26" cy="10" r="1.6"/><circle cx="40" cy="54" r="1.6"/></g>
-      <path d="M32 58 C 31 48, 26 38, 22 30M32 58 C 33 48, 38 40, 42 32" style="stroke:var(--leaf)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M22 31 C 13 30, 12 18, 14 12 C 17 17, 19 18, 22 14 C 25 18, 27 17, 30 12 C 32 19, 30 30, 22 31Z" style="fill:var(--tulip1,var(--accent))"/>
-      <path d="M42 33 C 33 32, 32 20, 34 14 C 37 19, 39 20, 42 16 C 45 20, 47 19, 50 14 C 52 21, 50 32, 42 33Z" style="fill:var(--tulip2,var(--accent2))"/>`),
-    flower: svg('0 0 24 24', `<g fill="currentColor" opacity=".9">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="12" cy="6.5" rx="3.2" ry="4.6" transform="rotate(${a} 12 12)"/>`).join('')}</g><circle cx="12" cy="12" r="2.6" fill="#f6d36b"/>`),
-    flowerMenu: svg('0 0 32 32', `<g class="mflower">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="16" cy="8.6" rx="3.4" ry="5" transform="rotate(${a} 16 16)"/>`).join('')}<circle cx="16" cy="16" r="2.6"/></g>`),
+      <path d="M32 59 C 31 49, 26 40, 21 33M32 59 C 33 50, 38 42, 43 36" style="stroke:var(--leaf)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M31 54 C 24 52, 21 47, 22 43 C 27 45, 30 49, 31 54Z" style="fill:var(--leaf)"/>
+      <g transform="translate(21 35) scale(.5)"><path d="M-18 -19 C -23 -31, -11 -39, -1 -33 C 9 -40, 23 -31, 18 -19 Z" style="fill:var(--tulip1,var(--accent))"/><path d="M-18 -19 C -23 -31, -11 -39, -1 -33 C 9 -40, 23 -31, 18 -19 Z" fill="#000" opacity=".17"/><path d="M-10 -22 C -11 -31, 1 -35, 6 -30 C 11 -26, 8 -20, 2 -20 Z" style="fill:var(--tulip1,var(--accent))"/><path d="M-5 -26 C -3 -31, 5 -30, 5 -26 C 5 -22, -1 -22, -1 -25.5" fill="none" stroke="#000" stroke-opacity=".24" stroke-width="1.6" stroke-linecap="round"/><path d="M-19 -21 C -28 -21, -29 -7, -17 -2 C -15 -9, -16 -15, -19 -21 Z" style="fill:var(--tulip1,var(--accent))"/><path d="M-19 -21 C -28 -21, -29 -7, -17 -2 C -15 -9, -16 -15, -19 -21 Z" fill="#000" opacity=".1"/><path d="M19 -21 C 28 -21, 29 -7, 17 -2 C 15 -9, 16 -15, 19 -21 Z" style="fill:var(--tulip1,var(--accent))"/><path d="M19 -21 C 28 -21, 29 -7, 17 -2 C 15 -9, 16 -15, 19 -21 Z" fill="#000" opacity=".1"/><path d="M-20 -22 C -23 -8, -12 0, 0 0 C 12 0, 23 -8, 20 -22 C 14 -15, 7 -21, 0 -17 C -7 -21, -14 -15, -20 -22 Z" style="fill:var(--tulip1,var(--accent))"/><path d="M-20 -22 C -18 -11, -9 -5, 1 -9 C -6 -14, -12 -14, -20 -22 Z" fill="#fff" opacity=".24"/><path d="M-13 -9 C -5 -4, 7 -5, 14 -12" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="1.4" stroke-linecap="round"/><path d="M-6 -1 C -9 3, -12 3.5, -15 2 C -11 0, -8 -1.5, -6 -1 Z M6 -1 C 9 3, 12 3.5, 15 2 C 11 0, 8 -1.5, 6 -1 Z" fill="#5c8c57"/></g>
+      <g transform="translate(43 38) scale(.45)"><path d="M-18 -19 C -23 -31, -11 -39, -1 -33 C 9 -40, 23 -31, 18 -19 Z" style="fill:var(--tulip2,var(--accent2))"/><path d="M-18 -19 C -23 -31, -11 -39, -1 -33 C 9 -40, 23 -31, 18 -19 Z" fill="#000" opacity=".17"/><path d="M-10 -22 C -11 -31, 1 -35, 6 -30 C 11 -26, 8 -20, 2 -20 Z" style="fill:var(--tulip2,var(--accent2))"/><path d="M-5 -26 C -3 -31, 5 -30, 5 -26 C 5 -22, -1 -22, -1 -25.5" fill="none" stroke="#000" stroke-opacity=".24" stroke-width="1.6" stroke-linecap="round"/><path d="M-19 -21 C -28 -21, -29 -7, -17 -2 C -15 -9, -16 -15, -19 -21 Z" style="fill:var(--tulip2,var(--accent2))"/><path d="M-19 -21 C -28 -21, -29 -7, -17 -2 C -15 -9, -16 -15, -19 -21 Z" fill="#000" opacity=".1"/><path d="M19 -21 C 28 -21, 29 -7, 17 -2 C 15 -9, 16 -15, 19 -21 Z" style="fill:var(--tulip2,var(--accent2))"/><path d="M19 -21 C 28 -21, 29 -7, 17 -2 C 15 -9, 16 -15, 19 -21 Z" fill="#000" opacity=".1"/><path d="M-20 -22 C -23 -8, -12 0, 0 0 C 12 0, 23 -8, 20 -22 C 14 -15, 7 -21, 0 -17 C -7 -21, -14 -15, -20 -22 Z" style="fill:var(--tulip2,var(--accent2))"/><path d="M-20 -22 C -18 -11, -9 -5, 1 -9 C -6 -14, -12 -14, -20 -22 Z" fill="#fff" opacity=".24"/><path d="M-13 -9 C -5 -4, 7 -5, 14 -12" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="1.4" stroke-linecap="round"/><path d="M-6 -1 C -9 3, -12 3.5, -15 2 C -11 0, -8 -1.5, -6 -1 Z M6 -1 C 9 3, 12 3.5, 15 2 C 11 0, 8 -1.5, 6 -1 Z" fill="#5c8c57"/></g>`),
+    flower: svg('0 0 24 24', `<g opacity=".92"><circle cx="16.28" cy="13.39" r="5.80" fill="currentColor"/><circle cx="12.00" cy="16.50" r="5.80" fill="currentColor"/><circle cx="7.72" cy="13.39" r="5.80" fill="currentColor"/><circle cx="9.35" cy="8.36" r="5.80" fill="currentColor"/><circle cx="14.65" cy="8.36" r="5.80" fill="currentColor"/><path d="M12.00 12.00 c1.60 -1.00 3.20 0.80 2.00 2.40 c-1.40 2.00 -5.00 1.40 -5.00 -1.40 c0 -3.60 4.40 -5.40 7.20 -3.00 c2.60 2.40 1.60 7.40 -2.20 8.20" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.30" stroke-linecap="round"/></g>`),
+    flowerMenu: svg('0 0 32 32', `<g class="mflower"><path d="M16.0 5.8 A6.6 6.6 0 0 1 25.7 12.8 A6.6 6.6 0 0 1 22.0 24.3 A6.6 6.6 0 0 1 10.0 24.3 A6.6 6.6 0 0 1 6.3 12.8 A6.6 6.6 0 0 1 16.0 5.8Z"/><path d="M16 16.4c1.2-.8 2.6.6 1.6 1.9c-1.2 1.5-4 .9-4-1.3c0-3 3.6-4.3 5.9-2.4c2.4 2-.2 6.6-3.6 6.4"/></g>`),
 
     // Armory: the base of a cartridge — rim, extractor ring, primer with its rings and a firing-pin dent
     headstamp: svg('0 0 64 64', `<defs><radialGradient id="hsB" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#d9b56c"/><stop offset=".5" stop-color="#8d6a2e"/><stop offset="1" stop-color="#2f220c"/></radialGradient>
@@ -160,7 +161,8 @@
 
   /* ── Opening-animation particles (one sprite, stamped many times in a spiral) ── */
   const P = {
-    flower(c) { c.fillStyle = 'rgba(255,255,255,.96)'; for (let k = 0; k < 5; k++) { c.save(); c.rotate(k * Math.PI * 2 / 5); c.beginPath(); c.ellipse(0, -14, 9, 14, 0, 0, Math.PI * 2); c.fill(); c.restore(); } c.fillStyle = '#f6dc8a'; c.beginPath(); c.arc(0, 0, 7, 0, Math.PI * 2); c.fill(); },
+    flower(c) { c.fillStyle = 'rgba(255,255,255,.96)'; for (let k = 0; k < 5; k++) { const t = (k * 72 + 18) * Math.PI / 180; c.beginPath(); c.arc(Math.cos(t) * 9.5, Math.sin(t) * 9.5, 12, 0, Math.PI * 2); c.fill(); }
+      c.strokeStyle = 'rgba(214,110,140,.55)'; c.lineWidth = 2.6; c.lineCap = 'round'; c.stroke(new Path2D('M0 0c3.4-2.1 6.8 1.7 4.2 5c-2.9 4.2-10.5 2.9-10.5-2.9c0-7.6 9.2-11.3 15.1-6.3c5.5 5 3.4 15.5-4.6 17.2')); },
     chalk(c) { for (let k = 0; k < 9; k++) { c.fillStyle = `rgba(250,250,240,${.25 + Math.random() * .6})`; c.beginPath(); c.arc((Math.random() - .5) * 26, (Math.random() - .5) * 26, 2 + Math.random() * 6, 0, Math.PI * 2); c.fill(); } },
     dot(color) { return c => { c.fillStyle = color; c.beginPath(); c.arc(0, 0, 20, 0, Math.PI * 2); c.fill(); c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-7, -7, 6, 4, -.6, 0, Math.PI * 2); c.fill(); }; },
     ink(c) { c.fillStyle = 'rgba(40,24,12,.85)'; c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.fill(); for (let k = 0; k < 7; k++) { const a = Math.random() * 6.28, d = 12 + Math.random() * 14; c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d, 1.5 + Math.random() * 4, 0, Math.PI * 2); c.fill(); } },
@@ -175,9 +177,9 @@
   const season = (d = new Date()) => { const m = d.getMonth(); return m >= 8 && m <= 10 ? 'fall' : (m === 11 || m === 0) ? 'winter' : m === 1 ? 'val' : m <= 4 ? 'spring' : 'summer'; };
 
   const STYLES = [
-    { id: 'floral', name: 'Floral', blurb: 'The original', fonts: null,
-      colors: [['blush', 'Blush Peony', '#fdf6f3', '#e7a7b7'], ['lavender', 'Lavender', '#f7f4fb', '#b9a8dc'], ['sage', 'Sage & Daisy', '#f4f6f0', '#a3bb98'], ['buttercup', 'Buttercup', '#fffaf0', '#efc664'],
-        ['hydrangea', 'Hydrangea', '#f2f8f8', '#93c0cc'], ['peach', 'Peach Blossom', '#fff6f0', '#f1b18f'], ['wildflower', 'Wildflower', '#fbf8f2', '#cf89a6'], ['moonlit', 'Moonlit', '#26222c', '#3e3448']],
+    { id: 'floral', name: 'Rose Garden', blurb: 'Roses in every color', fonts: null,
+      colors: [['blush', 'Pink Rose', '#fdf6f3', '#e7a7b7'], ['wildflower', 'Red Rose', '#fbf5f3', '#c9455e'], ['buttercup', 'Yellow Rose', '#fffaf0', '#efc664'], ['sage', 'White Rose', '#f4f6f0', '#a3bb98'],
+        ['peach', 'Coral Rose', '#fff6f0', '#f1b18f'], ['lavender', 'Lavender Rose', '#f7f4fb', '#b9a8dc'], ['hydrangea', 'Blue Moon Rose', '#f2f8f8', '#93c0cc'], ['moonlit', 'Moonlit', '#26222c', '#3e3448']],
       logo: ART.tulips, ph: ART.flower, menu: ART.flowerMenu, petal: 'flower', sprite: P.flower, art: null },
 
     { id: 'chalk', name: 'Pantry Chalkboard', blurb: 'Chalk on slate', dark: true,
