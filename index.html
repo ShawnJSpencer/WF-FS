@@ -330,11 +330,11 @@ section.cat h2 small{font:600 12px var(--fb);color:var(--muted);letter-spacing:.
 .shelf .stop{width:40px;height:16px;margin-bottom:3px;border:none;border-bottom:3px solid var(--ink);border-radius:4px 4px 0 0;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .shelf .stop.on{background:var(--accent);border-color:var(--accent);color:#fff;opacity:1}
 .shelf.floor{margin-left:8px}
-/* can racks: a board with slanted can lanes */
+/* can racks: a board with upright can lanes */
 .racks{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;margin-left:4px;padding-left:10px;border-left:1.5px dashed var(--accent2)}
 .racks .gbox{display:flex;gap:8px;align-items:flex-end}
 .shelf.rack button{position:relative;width:38px;height:calc(var(--tall) * 23px - 3px);min-height:56px;border:2px solid var(--muted);border-radius:4px;background:var(--card);overflow:hidden}
-.shelf.rack button i{position:absolute;top:-10%;bottom:-10%;width:2px;background:var(--muted);opacity:.55;transform:skewX(-14deg)}
+.shelf.rack button i{position:absolute;top:0;bottom:0;width:2px;background:var(--muted);opacity:.55}
 .shelf.rack button i:nth-child(1){left:24%}.shelf.rack button i:nth-child(2){left:50%}.shelf.rack button i:nth-child(3){left:76%}
 .shelf.rack button.on{background:var(--accent);border-color:var(--accent)}
 .shelf.rack button.on i{background:#fff;opacity:.8}
