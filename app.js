@@ -205,7 +205,8 @@ const pic = (it, cls = 'thumb') => showImg(it) ? `<img class="${cls}" src="${esc
 /* ───────────── Data store (local or Firebase) ───────────── */
 const DEFAULT_META = () => ({
   cats: SEED.cats,
-  shelves: 'ABCDEF'.split('').map(id => ({ id, rows: 5 })),
+  shelves: 'ABC'.split('').map(id => ({ id, rows: 3, top: true })),
+  racks: 3,
   emails: (CFG.emails || []).slice(0, 2),
   reportDay: 6, reportHour: 8, reportRequested: false, familySize: 4
 });
@@ -414,7 +415,7 @@ async function goCloud() {
     if (!snap.exists()) return;
     DB.meta = { ...DEFAULT_META(), ...snap.data() }; DB.persistLocal(); render();
     if (!snap.metadata.fromCache) {   // only once we've heard from the cloud
-      switchToCostco(); sweepSoon(4000);
+      switchToCostco(); wolzLayout(); sweepSoon(4000);
       const em = DB.meta.emails || [];
       if (!em.filter(Boolean).length && (CFG.emails || []).length) DB.saveMeta({ emails: CFG.emails.slice(0, 2) });
     }
@@ -587,15 +588,21 @@ function shelvesHTML(sel) {
   // Every shelf is the same height in real life, so draw them that way: a shelf with fewer rows spreads them out.
   const tall = Math.max(...DB.meta.shelves.map(s => s.rows));
   return `<div class="shelves" style="--tall:${tall}">${DB.meta.shelves.map(s => `<div class="shelf"><span class="lbl">${esc(s.id)}</span><div class="srows">${Array.from({ length: s.rows }, (_, i) =>
-    `<button type="button" data-loc="${esc(s.id)}${i + 1}" class="${sel === s.id + (i + 1) ? 'on' : ''}">${i + 1}</button>`).join('')}</div></div>`).join('')}
+    `<button type="button" data-loc="${esc(s.id)}${i + 1}" class="${sel === s.id + (i + 1) ? 'on' : ''}">${i + 1}</button>`).join('')}</div>${s.top ? `<button type="button" class="stop ${sel === topLoc(s.id) ? 'on' : ''}" data-loc="${esc(topLoc(s.id))}">top</button>` : ''}</div>`).join('')}
+    <div class="racks"><span class="glbl">Can racks</span><div class="gbox">${rackLocs().map((r, i) =>
+      `<div class="shelf rack"><span class="lbl">${i + 1}</span><button type="button" data-loc="${r}" class="${sel === r ? 'on' : ''}" aria-label="${r}"><i></i><i></i><i></i></button></div>`).join('')}</div></div>
     <div class="shelf floor"><span class="lbl">Floor</span><button type="button" data-loc="Floor" class="${sel === 'Floor' ? 'on' : ''}" aria-label="Floor">▁▁</button></div>
     <div class="garage"><span class="glbl">Garage</span><div class="gbox">${FREEZERS.map(f =>
       `<div class="shelf frz ${f.cls}"><span class="lbl">${f.two}</span><button type="button" data-loc="${f.id}" class="${sel === f.id ? 'on' : ''}" aria-label="${f.id}"><i></i><em>❄</em></button></div>`).join('')}</div></div></div>`;
 }
 // spots out in the garage (their own locations, not shelf rows)
-const FREEZERS = [{ id: 'Chest freezer', cls: 'chest', two: 'Chest<br>freezer' }, { id: 'Upright freezer', cls: 'upright', two: 'Upright<br>freezer' }];
+const FREEZERS = [{ id: 'Chest freezer', cls: 'chest', two: 'Chest<br>freezer' }];
+// the wall-mounted can dispensers: one spot each, however many columns they have
+const rackLocs = () => Array.from({ length: DB.meta.racks ?? 3 }, (_, i) => `Can rack ${i + 1}`);
+// the spot on top of a bookcase: "A top"
+const topLoc = id => id + ' top';
 // how to say where something lives: "shelf A3", "the floor", "chest freezer"
-function where(loc) { return !loc ? '' : loc === 'Floor' ? 'floor' : FREEZERS.some(f => f.id === loc) ? loc.toLowerCase() : 'shelf ' + loc; }
+function where(loc) { return !loc ? '' : loc === 'Floor' ? 'floor' : / top$/.test(loc) ? 'top of shelf ' + loc.slice(0, -4) : /^Can rack/.test(loc) ? loc.toLowerCase() : FREEZERS.some(f => f.id === loc) ? loc.toLowerCase() : 'shelf ' + loc; }
 function wireShelves(root, get, set) {
   root.addEventListener('click', e => { const b = e.target.closest('[data-loc]'); if (!b) return;
     const v = get() === b.dataset.loc ? '' : b.dataset.loc; set(v);
@@ -1206,7 +1213,7 @@ function openSettings() {
     <p class="note" style="margin-top:-6px">Used by Insights to work out how long our storage would last.</p>
 
     <div class="setsec">Shelves</div>
-    <p class="note">Letter = shelf, number = row from the bottom.</p>
+    <p class="note">Letter = shelf, number = row from the bottom, “top” = on top of the shelf.</p>
     <div id="stShelves"></div>
     <div class="acts" style="justify-content:flex-start;gap:24px;margin-top:8px"><button class="link flourish" id="shAdd">add a shelf</button><button class="link mute" id="shDel">remove last</button></div>
 
@@ -1229,7 +1236,7 @@ function openSettings() {
   }
   drawLooks();
   const drawShelves = () => { $('#stShelves', body).innerHTML = DB.meta.shelves.map((s, i) => `<div class="toggle"><span class="serif" style="font-size:20px;font-style:italic">Shelf ${esc(s.id)}</span>
-    <span class="step"><button data-sm="${i}">−</button><b>${s.rows}</b><button data-sp="${i}">+</button> <span class="note">rows</span></span></div>`).join(''); };
+    <span class="step"><button data-sm="${i}">−</button><b>${s.rows}</b><button data-sp="${i}">+</button> <span class="note">rows</span> <button class="link ${s.top ? '' : 'mute'}" data-st="${i}" style="margin-left:6px">${s.top ? '+ top ✓' : '+ top'}</button></span></div>`).join(''); };
   drawShelves();
   body.addEventListener('click', async e => {
     const t = e.target.closest('[data-theme-pick]');
@@ -1237,12 +1244,14 @@ function openSettings() {
     const sb = e.target.closest('[data-style-pick]');
     if (sb) { setStyle(sb.dataset.stylePick); drawLooks(); }
     const sm = e.target.dataset.sm, sp = e.target.dataset.sp;
+    const stt = e.target.dataset.st;
+    if (stt != null) { const sh = clone(DB.meta.shelves); sh[stt].top = !sh[stt].top; await DB.saveMeta({ shelves: sh }); drawShelves(); }
     if (sm != null || sp != null) { const sh = clone(DB.meta.shelves), i = sm ?? sp; sh[i].rows = Math.max(1, Math.min(12, sh[i].rows + (sp != null ? 1 : -1))); await DB.saveMeta({ shelves: sh }); drawShelves(); }
   });
   $('#stSplash', body).onchange = e => dev.set('splash', e.target.checked);
   $('#stReplay', body).onclick = () => { closeSheet(); setTimeout(() => location.reload(), 300); };
   $('#shAdd', body).onclick = async () => { const sh = clone(DB.meta.shelves); const last = sh.at(-1)?.id || '@';
-    sh.push({ id: String.fromCharCode(last.charCodeAt(0) + 1), rows: 5 }); await DB.saveMeta({ shelves: sh }); drawShelves(); };
+    sh.push({ id: String.fromCharCode(last.charCodeAt(0) + 1), rows: sh.at(-1)?.rows || 3, top: sh.at(-1)?.top ?? true }); await DB.saveMeta({ shelves: sh }); drawShelves(); };
   $('#shDel', body).onclick = async () => { if (DB.meta.shelves.length > 1 && confirm('Remove the last shelf?')) { await DB.saveMeta({ shelves: DB.meta.shelves.slice(0, -1) }); drawShelves(); } };
   const saveEmails = () => DB.saveMeta({ emails: [$('#stE1', body).value.trim(), $('#stE2', body).value.trim()] });
   $('#stE1', body).onchange = saveEmails; $('#stE2', body).onchange = saveEmails;
@@ -1349,6 +1358,33 @@ $('#goUse').onclick = openUsePicker;
 $('#goShop').onclick = openShop;
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// One-time (Dec 2026): the Wolz basement has three bookshelves (3 rows + a spot on top) and only a chest freezer.
+// Households started before that get the new shelves, and the Upright Freezer category folds into Chest Freezer.
+let relayout = false;
+async function wolzLayout() {
+  if (DB.meta.layoutWolz || relayout) return;
+  relayout = true;
+  const cats = DB.meta.cats.filter(c => c.id !== 'upright-freezer');
+  const chestNames = new Set([...DB.items.values()].filter(i => i.cat === 'chest-freezer').map(i => i.name.toLowerCase()));
+  const moves = [], drops = [];
+  DB.items.forEach(it => {
+    const fix = {};
+    if (it.cat === 'upright-freezer') {
+      // an untouched starter item that the chest freezer already has: just drop it
+      if (chestNames.has(it.name.toLowerCase()) && !qtyOf(it) && !(it.lots || []).length) return drops.push(it.id);
+      fix.cat = 'chest-freezer';
+    }
+    if (it.loc === 'Upright freezer') fix.loc = 'Chest freezer';
+    if (/^[D-F]\d+$/.test(it.loc || '') || /^[A-C][4-9]$/.test(it.loc || '')) fix.loc = '';   // spots that no longer exist
+    if (Object.keys(fix).length) moves.push({ ...it, ...fix });
+  });
+  try {
+    await DB.saveMeta({ shelves: 'ABC'.split('').map(id => ({ id, rows: 3, top: true })), racks: 3, cats, layoutWolz: true });
+    for (const it of moves) await DB.saveItem(it);
+    for (const id of drops) await DB.deleteItem(id);
+  } catch (e) { console.warn(e); relayout = false; }
+}
+
 // One-time (Oct 2026): Costco became the main store. Every item that said Macey's switches to Costco, once per household.
 let switching = false;
 async function switchToCostco() {
@@ -1380,8 +1416,8 @@ idb.get('snapshot').then(snap => {
   if (changed) render();
 }).catch(() => {});
 // shared with insights.js (menu, Insights, History)
-window.SFFS = { $, $$, esc, where, FREEZERS, DB, CFG, dev, openSheet, closeSheet, toast, qtyOf, sortLots, expDate, daysLeft, fmtExp, SOON,
+window.SFFS = { $, $$, esc, where, FREEZERS, rackLocs, DB, CFG, dev, openSheet, closeSheet, toast, qtyOf, sortLots, expDate, daysLeft, fmtExp, SOON,
   orderedCats, catGroups, pic, openItem, STORES, openSettings, openShop, readLog, wide, servingsGuess, render, flowerPH };
-if (!CFG.firebase) { switchToCostco(); sweepSoon(4000); }
+if (!CFG.firebase) { switchToCostco(); wolzLayout(); sweepSoon(4000); }
 // deep links from notifications: ?view=shop
 if (new URLSearchParams(location.search).get('view') === 'shop') setTimeout(openShop, dev.get('splash', true) ? 3400 : 200);
