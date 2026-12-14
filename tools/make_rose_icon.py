@@ -1,6 +1,6 @@
 """Build the WF-FS rose icon (SVG + PNGs). usage: python3 tools/make_rose_icon.py .  (needs playwright + chrome)
 usage: python3 make_icons.py <repo>"""
-import random, sys, os, subprocess, time
+import math, random, sys, os, subprocess, time
 sys.path.insert(0, os.path.dirname(__file__))
 from rose import head, rosette
 
@@ -23,12 +23,14 @@ def bouquet(c1, c2, animated=False):
     <g {hb}><g transform="translate(136 112) scale(1.18)">{head(c2)}</g></g>'''
 
 random.seed(7)
+# little white roses on the same golden-angle spiral as SF-FS, kept out of the bouquet area
 dots = []
-for _ in range(34):
-    while True:
-        x, y = random.uniform(90, 934), random.uniform(90, 934)
-        if (x - 512) ** 2 + (y - 520) ** 2 > 330 ** 2: break
-    dots.append(rosette(x, y, random.uniform(12, 21), '#fff', 'rgba(214,110,140,.55)'))
+for i in range(230):
+    rr = 34 * math.sqrt(i + .5); th = i * math.pi * (3 - math.sqrt(5)) + rr * .004
+    x, y = 512 + rr * math.cos(th), 512 + rr * math.sin(th)
+    if not (-30 < x < 1054 and -30 < y < 1054): continue
+    if (x - 512) ** 2 / 330 ** 2 + (y - 530) ** 2 / 400 ** 2 < 1: continue
+    dots.append(rosette(x, y, 11 + random.random() * 8, '#fff', 'rgba(214,110,140,.55)'))
 
 icon = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <rect width="1024" height="1024" fill="#e7a7b7"/>
