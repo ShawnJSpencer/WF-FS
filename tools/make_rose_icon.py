@@ -50,7 +50,7 @@ with sync_playwright() as p:
     for size in (1024, 512, 192, 180, 32):
         pg = b.new_page(viewport={'width': size, 'height': size})
         pg.set_content(f'<html><body style="margin:0">{icon.replace('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"', f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}"', 1)}</body></html>')
-        pg.screenshot(path=f'{repo}/icons/rose-{size}.png', clip={'x': 0, 'y': 0, 'width': size, 'height': size})
+        pg.screenshot(path=f'{repo}/icons/roses-{size}.png', clip={'x': 0, 'y': 0, 'width': size, 'height': size})
         pg.close()
     b.close()
 print('icons done')

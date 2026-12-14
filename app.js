@@ -1338,7 +1338,7 @@ async function enablePush(el) {
   const json = sub.toJSON(); const id = btoa(json.endpoint).replace(/[^a-z0-9]/gi, '').slice(-40);
   const { doc, setDoc } = DB.fb;
   await setDoc(doc(DB.fb.db, DB.path('push'), id), { sub: json, who: DB.user.email, device: navigator.userAgent.slice(0, 120), created: Date.now() });
-  reg.showNotification('Alerts are on ✿', { body: "We'll let you know a month before anything expires.", icon: 'icons/rose-192.png' });
+  reg.showNotification('Alerts are on ✿', { body: "We'll let you know a month before anything expires.", icon: 'icons/roses-192.png' });
   el.textContent = 'Alerts are on for this device ✿';
 }
 

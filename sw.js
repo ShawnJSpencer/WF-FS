@@ -1,6 +1,6 @@
 // WF-FS service worker: works offline in the basement, shows alerts.
-const CACHE = 'wffs-v2';
-const SHELL = ['./', 'index.html', 'app.js', 'insights.js', 'styles.js', 'reveals.js', 'config.js', 'seed.js', 'manifest.webmanifest', 'icons/rose-180.png', 'icons/rose-192.png', 'icons/rose-512.png', 'icons/rose-32.png'];
+const CACHE = 'wffs-v3';
+const SHELL = ['./', 'index.html', 'app.js', 'insights.js', 'styles.js', 'reveals.js', 'config.js', 'seed.js', 'manifest.webmanifest', 'icons/roses-180.png', 'icons/roses-192.png', 'icons/roses-512.png', 'icons/roses-32.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch { d = { title: 'Food Storage', body: e.data?.text() }; }
   e.waitUntil(Promise.all([
-    self.registration.showNotification(d.title || 'Food Storage', { body: d.body || '', icon: 'icons/rose-192.png', badge: 'icons/rose-32.png', tag: d.tag || 'wffs', data: { url: d.url || './' } }),
+    self.registration.showNotification(d.title || 'Food Storage', { body: d.body || '', icon: 'icons/roses-192.png', badge: 'icons/roses-32.png', tag: d.tag || 'wffs', data: { url: d.url || './' } }),
     d.badge != null && self.navigator.setAppBadge ? self.navigator.setAppBadge(d.badge).catch(() => {}) : null
   ]));
 });
