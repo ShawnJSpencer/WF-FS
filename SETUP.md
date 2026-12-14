@@ -16,12 +16,13 @@ It works the moment it's on GitHub Pages (on one device). Steps 2–5 turn on sy
 3. **Build → Authentication → Get started → Email/Password → Enable**.
 4. **Project settings (gear) → Your apps → `</>` Web** → nickname `WF-FS` → Register.
    Copy the `firebaseConfig` block it shows into `config.js` (replace `firebase: null`).
-5. While you're in `config.js`, fill in `emails` (who gets the weekly list) and `names`
-   (what History and Insights call each person, e.g. `"name@gmail.com": "Grandma"`).
+5. Leave `emails` and `names` in `config.js` empty — this repo is public. Set the alert emails in the app
+   under **settings → Alerts** instead (they're stored privately in Firebase).
 
 ## 3. Lock it to the Wolz family
-1. In `firestore.rules`, replace the two example emails with theirs (lowercase).
-2. Firebase → **Firestore → Rules** → paste the whole file → **Publish**.
+1. Copy `firestore.rules`, and in the copy replace the two example emails with theirs (lowercase).
+   Don't commit their emails back to this public repo.
+2. Firebase → **Firestore → Rules** → paste it → **Publish**.
 3. In the app: **settings → Sync → "first time? create login"** with an email + a password.
    The first sign-in uploads whatever is on that device. The second person then creates a login the same way on their phone.
 
